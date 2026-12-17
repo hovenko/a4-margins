@@ -146,7 +146,7 @@
 (50 mm) W 20 sub mm  50 mm        0.6 mm 0.5 mm drawlabel
 (50 mm) W 20 sub mm  H 50 sub mm  0.6 mm 0.5 mm drawlabel
 
-% 5) Infoboks i midten (hvit bakgrunn slik at senterlinjene ikke krysser teksten)
+% 5) Infoboks over senterlinjen
 gsave
   1 setgray
   W 2 div 48 sub mm  H 2 div 10 add mm  96 mm  24 mm  rectfill
@@ -161,6 +161,85 @@ grestore
 (Margelinjer: 1-10 mm fra alle kanter (tykk = 5 og 10 mm)) W 2 div mm H 2 div 23 add mm 0 mm 0 mm drawlabel
 (Heltrukne maalelinjer: senter + 50 mm fra kant (0,5 mm hakk)) W 2 div mm H 2 div 18.5 add mm 0 mm 0 mm drawlabel
 (Skaleringssjekk: 50 mm-linjene = 110 mm (V-H) x 197 mm (T-B)) W 2 div mm H 2 div 14 add mm 0 mm 0 mm drawlabel
+
+% 6) Utfyllingsskjema under senterlinjen (dato, skriver, konfigurasjon, maaleverdier)
+gsave
+  /fx W 2 div 48 sub def    % mm (57)
+  /fw 96 def                % mm (hoyre kant = 153)
+  /ftop H 2 div 10 sub def  % mm (138.5)
+  /hdrH 6 def               % mm (overskriftsrad)
+
+  /y1 ftop hdrH sub def     % 132.5 mm (under overskrift)
+  /y2 y1 13 sub def         % 119.5 mm (under Dato / Skriver)
+  /y3 y2 18 sub def         % 101.5 mm (under Konfigurasjon / flagg)
+  /y4 y3 12 sub def         %  89.5 mm (under Topp / Bunn / V / H)
+  /fy y4 13 sub def         %  76.5 mm (under Notater)
+  /fh ftop fy sub def       %  62.0 mm total hoyde
+
+  % Hvit bakgrunn som dekker senterlinjen bak skjemaet
+  1 setgray
+  fx mm fy mm fw mm fh mm rectfill
+
+  % Lys graa topprad for overskrift
+  0.92 setgray
+  fx mm y1 mm fw mm hdrH mm rectfill
+
+  % Ytre ramme
+  0 setgray
+  0.22 mm setlinewidth
+  fx mm fy mm fw mm fh mm rectstroke
+
+  % Horisontale skillelinjer
+  0.14 mm setlinewidth
+  newpath
+  [y1 y2 y3 y4] {
+    /ry exch def
+    fx mm ry mm moveto
+    fx fw add mm ry mm lineto
+  } forall
+  stroke
+
+  % Vertikale skillelinjer
+  newpath
+  % Rad 1: Dato (30 mm) | Skriver (66 mm)
+  fx 30 add mm y2 mm moveto fx 30 add mm y1 mm lineto
+  % Rad 3: 4 kolonner a 24 mm (Topp | Bunn | V | H)
+  1 1 3 {
+    /c exch def
+    fx c 24 mul add mm y4 mm moveto
+    fx c 24 mul add mm y3 mm lineto
+  } for
+  stroke
+
+  % Overskrift sentrert i topprad (uten hvit maske)
+  /Helvetica-Bold findfont 6.8 scalefont setfont
+  /hdrtxt (UTSKRIFTSLOGG) def
+  fx fw 2 div add mm hdrtxt stringwidth pop 2 div sub
+  ftop hdrH 2 div sub mm 2.4 sub
+  moveto
+  hdrtxt show
+
+  % Feltetiketter oeverst til venstre i hver celle
+  0.3 setgray
+  /Helvetica findfont 5.3 scalefont setfont
+  fx 2 add mm   y1 2.7 sub mm moveto (Dato:) show
+  fx 32 add mm  y1 2.7 sub mm moveto (Skriver (modell / IP):) show
+  fx 2 add mm   y2 2.7 sub mm moveto (Konfigurasjon / flagg (f.eks. -o raw, PDF 100%, skuff, dupleks):) show
+  fx 2 add mm   y3 2.7 sub mm moveto (Topp (mm):) show
+  fx 26 add mm  y3 2.7 sub mm moveto (Bunn (mm):) show
+  fx 50 add mm  y3 2.7 sub mm moveto (V (mm):) show
+  fx 74 add mm  y3 2.7 sub mm moveto (H (mm):) show
+  fx 2 add mm   y4 2.7 sub mm moveto (Notater / skjevhet / forskyvning:) show
+
+  % Svak stiplet skillelinje midt i konfigurasjonsfeltet for 2 haandskrevne linjer
+  0.6 setgray
+  0.10 mm setlinewidth
+  [0.8 mm 1.2 mm] 0 setdash
+  newpath
+  fx 2 add mm y3 7.5 add mm moveto
+  fx fw add 2 sub mm y3 7.5 add mm lineto
+  stroke
+grestore
 
 showpage
 %%EOF
