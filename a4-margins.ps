@@ -10,20 +10,20 @@
 /W 210 def
 /H 297 def
 
-% Tegner 4 heltrukne margelinjer for avstand d mm i hele arkets bredde/hoyde (0..W / 0..H)
+% Draws 4 full-length margin lines at distance d mm across the entire sheet (0..W / 0..H)
 /drawmarginlines {
   /d exch def
   newpath
-  % Horisontale (venstre til hoyre)
+  % Horizontal (left to right)
   0 mm d mm moveto       W mm d mm lineto
   0 mm H d sub mm moveto W mm H d sub mm lineto
-  % Vertikale (bunn til topp)
+  % Vertical (bottom to top)
   d mm 0 mm moveto       d mm H mm lineto
   W d sub mm 0 mm moveto W d sub mm H mm lineto
   stroke
 } def
 
-% Tegner 0,5 mm-hakk (0.5, 1.5, ..., 9.5 mm) langs en vertikal malelinje ved x mm
+% Draws 0.5 mm ticks (0.5, 1.5, ..., 9.5 mm) along a vertical reference line at x mm
 /vticks {
   /vx exch def
   /tl 0.8 mm def
@@ -36,7 +36,7 @@
   } for
 } def
 
-% Tegner 0,5 mm-hakk (0.5, 1.5, ..., 9.5 mm) langs en horisontal malelinje ved y mm
+% Draws 0.5 mm ticks (0.5, 1.5, ..., 9.5 mm) along a horizontal reference line at y mm
 /hticks {
   /hy exch def
   /tl 0.8 mm def
@@ -49,8 +49,8 @@
   } for
 } def
 
-% Plasserer en etikett sentrert rett paa (cx, cy) med hvit maskeboks bak
-% Bruk: (tekst) cx cy padx pady drawlabel
+% Places a label centered directly at (cx, cy) with a white background mask
+% Usage: (text) cx cy padx pady drawlabel
 /drawlabel {
   /py exch def
   /px exch def
@@ -83,14 +83,14 @@
   grestore
 } def
 
-% 1) Heltrukne margelinjer 1-10 mm fra alle kanter (tykk strek = 5 og 10 mm)
+% 1) Full-length margin lines 1-10 mm from all edges (thick line = 5 and 10 mm)
 1 1 10 {
   /i exch def
   i 5 mod 0 eq { 0.35 mm setlinewidth } { 0.12 mm setlinewidth } ifelse
   i drawmarginlines
 } for
 
-% 2) Heltrukne maalelinjer fra kant til kant (senter + 50 mm fra hver kant)
+% 2) Full-length reference lines from edge to edge (center + 50 mm from each edge)
 [50 W 2 div W 50 sub] {
   /lx exch def
   lx W 2 div eq { 0.25 mm setlinewidth } { 0.15 mm setlinewidth } ifelse
@@ -111,7 +111,7 @@
   ly hticks
 } forall
 
-% 3) Trappetrinn-tall sentrert rett paa sin egen margelinje (1-10 mm)
+% 3) Staggered numbers centered directly on their margin line (1-10 mm)
 /Helvetica findfont 4 scalefont setfont
 1 1 10 {
   /i exch def
@@ -120,21 +120,21 @@
   /sx W 2 div 27.5 sub offset add mm def
   /sy H 2 div 27.5 sub offset add mm def
 
-  % Bunn og topp (bredere maske sideveis for aa bryte horisontal linje rent)
+  % Bottom and top (wider horizontal mask to break the horizontal line cleanly)
   s sx  i mm        0.30 mm 0.08 mm drawlabel
   s sx  H i sub mm  0.30 mm 0.08 mm drawlabel
 
-  % Venstre og hoyre (hoyere maske i hoyden for aa bryte vertikal linje rent)
+  % Left and right (taller vertical mask to break the vertical line cleanly)
   s i mm        sy  0.12 mm 0.25 mm drawlabel
   s W i sub mm  sy  0.12 mm 0.25 mm drawlabel
 } for
 
-% 4) Etiketter for kanter og 50 mm-referanselinjer (hvit maskeboks bak)
+% 4) Labels for edges and 50 mm reference lines (white background mask)
 /Helvetica findfont 8 scalefont setfont
-(TOPP)  W 2 div mm  H 20 sub mm  0.8 mm 0.6 mm drawlabel
-(BUNN)  W 2 div mm  20 mm        0.8 mm 0.6 mm drawlabel
-(V)     20 mm       H 2 div mm   0.8 mm 0.6 mm drawlabel
-(H)     W 20 sub mm H 2 div mm   0.8 mm 0.6 mm drawlabel
+(TOP)    W 2 div mm  H 20 sub mm  0.8 mm 0.6 mm drawlabel
+(BOTTOM) W 2 div mm  20 mm        0.8 mm 0.6 mm drawlabel
+(LEFT)   20 mm       H 2 div mm   0.8 mm 0.6 mm drawlabel
+(RIGHT)  W 20 sub mm H 2 div mm   0.8 mm 0.6 mm drawlabel
 
 /Helvetica findfont 6 scalefont setfont
 (50 mm) 50 mm        20 mm        0.6 mm 0.5 mm drawlabel
@@ -146,7 +146,7 @@
 (50 mm) W 20 sub mm  50 mm        0.6 mm 0.5 mm drawlabel
 (50 mm) W 20 sub mm  H 50 sub mm  0.6 mm 0.5 mm drawlabel
 
-% 5) Infoboks over senterlinjen
+% 5) Info box above the center line
 gsave
   1 setgray
   W 2 div 48 sub mm  H 2 div 10 add mm  96 mm  24 mm  rectfill
@@ -158,38 +158,38 @@ grestore
 /Helvetica findfont 9.5 scalefont setfont
 (A4 Printable Area Test - 210 x 297 mm)  W 2 div mm  H 2 div 29 add mm  0 mm 0 mm drawlabel
 /Helvetica findfont 7 scalefont setfont
-(Margelinjer: 1-10 mm fra alle kanter (tykk = 5 og 10 mm)) W 2 div mm H 2 div 23 add mm 0 mm 0 mm drawlabel
-(Heltrukne maalelinjer: senter + 50 mm fra kant (0,5 mm hakk)) W 2 div mm H 2 div 18.5 add mm 0 mm 0 mm drawlabel
-(Skaleringssjekk: 50 mm-linjene = 110 mm (V-H) x 197 mm (T-B)) W 2 div mm H 2 div 14 add mm 0 mm 0 mm drawlabel
+(Margin lines: 1-10 mm from all edges (thick = 5 and 10 mm)) W 2 div mm H 2 div 23 add mm 0 mm 0 mm drawlabel
+(Full-length lines: center + 50 mm from edge (0.5 mm ticks)) W 2 div mm H 2 div 18.5 add mm 0 mm 0 mm drawlabel
+(Scale check: 50 mm lines = 110 mm (L-R) x 197 mm (T-B)) W 2 div mm H 2 div 14 add mm 0 mm 0 mm drawlabel
 
-% 6) Utfyllingsskjema under senterlinjen (dato, skriver, konfigurasjon, maaleverdier)
+% 6) Printable log form below the center line (date, printer, config, measurements)
 gsave
   /fx W 2 div 48 sub def    % mm (57)
-  /fw 96 def                % mm (hoyre kant = 153)
+  /fw 96 def                % mm (right edge = 153)
   /ftop H 2 div 10 sub def  % mm (138.5)
-  /hdrH 6 def               % mm (overskriftsrad)
+  /hdrH 6 def               % mm (header row)
 
-  /y1 ftop hdrH sub def     % 132.5 mm (under overskrift)
-  /y2 y1 13 sub def         % 119.5 mm (under Dato / Skriver)
-  /y3 y2 18 sub def         % 101.5 mm (under Konfigurasjon / flagg)
-  /y4 y3 12 sub def         %  89.5 mm (under Topp / Bunn / V / H)
-  /fy y4 13 sub def         %  76.5 mm (under Notater)
-  /fh ftop fy sub def       %  62.0 mm total hoyde
+  /y1 ftop hdrH sub def     % 132.5 mm (below header)
+  /y2 y1 13 sub def         % 119.5 mm (below Date / Printer)
+  /y3 y2 18 sub def         % 101.5 mm (below Config / flags)
+  /y4 y3 12 sub def         %  89.5 mm (below Top / Bottom / Left / Right)
+  /fy y4 13 sub def         %  76.5 mm (below Notes)
+  /fh ftop fy sub def       %  62.0 mm total height
 
-  % Hvit bakgrunn som dekker senterlinjen bak skjemaet
+  % White background covering the center line behind the form
   1 setgray
   fx mm fy mm fw mm fh mm rectfill
 
-  % Lys graa topprad for overskrift
+  % Light gray header row
   0.92 setgray
   fx mm y1 mm fw mm hdrH mm rectfill
 
-  % Ytre ramme
+  % Outer border
   0 setgray
   0.22 mm setlinewidth
   fx mm fy mm fw mm fh mm rectstroke
 
-  % Horisontale skillelinjer
+  % Horizontal dividers
   0.14 mm setlinewidth
   newpath
   [y1 y2 y3 y4] {
@@ -199,11 +199,11 @@ gsave
   } forall
   stroke
 
-  % Vertikale skillelinjer
+  % Vertical dividers
   newpath
-  % Rad 1: Dato (30 mm) | Skriver (66 mm)
+  % Row 1: Date (30 mm) | Printer (66 mm)
   fx 30 add mm y2 mm moveto fx 30 add mm y1 mm lineto
-  % Rad 3: 4 kolonner a 24 mm (Topp | Bunn | V | H)
+  % Row 3: 4 columns of 24 mm each (Top | Bottom | Left | Right)
   1 1 3 {
     /c exch def
     fx c 24 mul add mm y4 mm moveto
@@ -211,27 +211,27 @@ gsave
   } for
   stroke
 
-  % Overskrift sentrert i topprad (uten hvit maske)
+  % Header centered in the top row (without white mask)
   /Helvetica-Bold findfont 6.8 scalefont setfont
-  /hdrtxt (UTSKRIFTSLOGG) def
+  /hdrtxt (PRINT LOG) def
   fx fw 2 div add mm hdrtxt stringwidth pop 2 div sub
   ftop hdrH 2 div sub mm 2.4 sub
   moveto
   hdrtxt show
 
-  % Feltetiketter oeverst til venstre i hver celle
+  % Field labels in top-left corner of each cell
   0.3 setgray
   /Helvetica findfont 5.3 scalefont setfont
-  fx 2 add mm   y1 2.7 sub mm moveto (Dato:) show
-  fx 32 add mm  y1 2.7 sub mm moveto (Skriver (modell / IP):) show
-  fx 2 add mm   y2 2.7 sub mm moveto (Konfigurasjon / flagg (f.eks. -o raw, PDF 100%, skuff, dupleks):) show
-  fx 2 add mm   y3 2.7 sub mm moveto (Topp (mm):) show
-  fx 26 add mm  y3 2.7 sub mm moveto (Bunn (mm):) show
-  fx 50 add mm  y3 2.7 sub mm moveto (V (mm):) show
-  fx 74 add mm  y3 2.7 sub mm moveto (H (mm):) show
-  fx 2 add mm   y4 2.7 sub mm moveto (Notater / skjevhet / forskyvning:) show
+  fx 2 add mm   y1 2.7 sub mm moveto (Date:) show
+  fx 32 add mm  y1 2.7 sub mm moveto (Printer (model / IP):) show
+  fx 2 add mm   y2 2.7 sub mm moveto (Config / flags (e.g., -o raw, PDF 100%, tray, duplex):) show
+  fx 2 add mm   y3 2.7 sub mm moveto (Top (mm):) show
+  fx 26 add mm  y3 2.7 sub mm moveto (Bottom (mm):) show
+  fx 50 add mm  y3 2.7 sub mm moveto (Left (mm):) show
+  fx 74 add mm  y3 2.7 sub mm moveto (Right (mm):) show
+  fx 2 add mm   y4 2.7 sub mm moveto (Notes / skew / offset:) show
 
-  % Svak stiplet skillelinje midt i konfigurasjonsfeltet for 2 haandskrevne linjer
+  % Faint dashed divider across the config field for 2 handwritten lines
   0.6 setgray
   0.10 mm setlinewidth
   [0.8 mm 1.2 mm] 0 setdash
