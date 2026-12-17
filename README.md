@@ -7,6 +7,8 @@ Includes:
 - **Edge-to-edge reference lines** along the center and **50 mm** from each edge, with **0.5 mm ticks** inside the margin zone (`0.5–9.5 mm`) for fine measurement of where clipping occurs.
 - **Scaling check:** distance between the 50 mm reference lines should measure exactly `110 mm` (L–R) × `197 mm` (T–B).
 
+![A4 Printable Area Test Preview](a4-margins-preview.png "A4 Printable Area Test Preview")
+
 ## Usage
 
 ### 1. Generate PDF (optional)
