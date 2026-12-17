@@ -1,0 +1,66 @@
+%!PS-Adobe-3.0
+%%BoundingBox: 0 0 595 842
+%%DocumentMedia: A4 595.28 841.89 0 () ()
+%%Pages: 1
+%%Page: 1 1
+
+<< /PageSize [595.2756 841.8898] >> setpagedevice
+
+/mm { 72 mul 25.4 div } def
+/W 210 def
+/H 297 def
+
+/drawbox {
+  /d exch def
+  newpath
+  d mm d mm moveto
+  W d sub mm d mm lineto
+  W d sub mm H d sub mm lineto
+  d mm H d sub mm lineto
+  closepath
+  stroke
+} def
+
+% Konsentriske rammer 1-10 mm inn fra hver kant (tykk strek = 5 og 10 mm)
+1 1 10 {
+  /i exch def
+  i 5 mod 0 eq { 0.35 mm setlinewidth } { 0.12 mm setlinewidth } ifelse
+  i drawbox
+} for
+
+% Senterkryss for aa avslore forskyvning
+0.2 mm setlinewidth
+newpath
+W 2 div 10 sub mm H 2 div mm moveto W 2 div 10 add mm H 2 div mm lineto
+W 2 div mm H 2 div 10 sub mm moveto W 2 div mm H 2 div 10 add mm lineto
+stroke
+
+% Trappetrinn-tall langs hver kant (1-10 mm)
+/Helvetica findfont 6 scalefont setfont
+1 1 10 {
+  /i exch def
+  /s i 3 string cvs def
+  /offset i 5 mul def
+  W 2 div 27.5 sub offset add mm  i mm 0.5 mm add          moveto s show
+  W 2 div 27.5 sub offset add mm  H i sub mm 2.2 mm sub    moveto s show
+  i mm 0.5 mm add                 H 2 div 27.5 sub offset add mm moveto s show
+  W i sub mm 3.2 mm sub           H 2 div 27.5 sub offset add mm moveto s show
+} for
+
+/Helvetica findfont 10 scalefont setfont
+W 2 div 45 sub mm H 2 div 25 add mm moveto
+(A4 Printable Area Test - 210 x 297 mm) show
+/Helvetica findfont 8 scalefont setfont
+W 2 div 45 sub mm H 2 div 19 add mm moveto
+(Rammer: 1-10 mm fra hver kant (tykk = 5 og 10 mm)) show
+W 2 div 45 sub mm H 2 div 14 add mm moveto
+(Mal ogsaa med linjal fra arkkant for aa fange opp forskyvning.) show
+
+/Helvetica findfont 9 scalefont setfont
+W 2 div 8 sub mm H 22 sub mm moveto (TOPP) show
+W 2 div 8 sub mm 18 mm moveto (BUNN) show
+18 mm H 2 div 10 sub mm moveto (V) show
+W 22 sub mm H 2 div 10 sub mm moveto (H) show
+
+showpage
+%%EOF
