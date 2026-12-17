@@ -21,6 +21,40 @@
   stroke
 } def
 
+% Plasserer en etikett sentrert rett paa (cx, cy) med hvit maskeboks bak
+% Bruk: (tekst) cx cy padx pady drawlabel
+/drawlabel {
+  /py exch def
+  /px exch def
+  /cy exch def
+  /cx exch def
+  /txt exch def
+  gsave
+    newpath
+    0 0 moveto
+    txt false charpath flattenpath pathbbox
+    /ury exch def
+    /urx exch def
+    /lly exch def
+    /llx exch def
+    /tw urx llx sub def
+    /th ury lly sub def
+
+    1 setgray
+    cx tw 2 div sub px sub
+    cy th 2 div sub py sub
+    tw px 2 mul add
+    th py 2 mul add
+    rectfill
+
+    0 setgray
+    cx llx urx add 2 div sub
+    cy lly ury add 2 div sub
+    moveto
+    txt show
+  grestore
+} def
+
 % Konsentriske rammer 1-10 mm inn fra hver kant (tykk strek = 5 og 10 mm)
 1 1 10 {
   /i exch def
@@ -35,16 +69,22 @@ W 2 div 10 sub mm H 2 div mm moveto W 2 div 10 add mm H 2 div mm lineto
 W 2 div mm H 2 div 10 sub mm moveto W 2 div mm H 2 div 10 add mm lineto
 stroke
 
-% Trappetrinn-tall langs hver kant (1-10 mm)
-/Helvetica findfont 6 scalefont setfont
+% Trappetrinn-tall sentrert rett paa sin egen linje (1-10 mm)
+/Helvetica findfont 4 scalefont setfont
 1 1 10 {
   /i exch def
   /s i 3 string cvs def
   /offset i 5 mul def
-  W 2 div 27.5 sub offset add mm  i mm 0.5 mm add          moveto s show
-  W 2 div 27.5 sub offset add mm  H i sub mm 2.2 mm sub    moveto s show
-  i mm 0.5 mm add                 H 2 div 27.5 sub offset add mm moveto s show
-  W i sub mm 3.2 mm sub           H 2 div 27.5 sub offset add mm moveto s show
+  /sx W 2 div 27.5 sub offset add mm def
+  /sy H 2 div 27.5 sub offset add mm def
+
+  % Bunn og topp (bredere maske sideveis for aa bryte horisontal linje rent)
+  s sx  i mm        0.30 mm 0.08 mm drawlabel
+  s sx  H i sub mm  0.30 mm 0.08 mm drawlabel
+
+  % Venstre og hoyre (hoyere maske i hoyden for aa bryte vertikal linje rent)
+  s i mm        sy  0.12 mm 0.25 mm drawlabel
+  s W i sub mm  sy  0.12 mm 0.25 mm drawlabel
 } for
 
 /Helvetica findfont 10 scalefont setfont
