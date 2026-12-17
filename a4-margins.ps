@@ -10,15 +10,43 @@
 /W 210 def
 /H 297 def
 
-/drawbox {
+% Tegner 4 heltrukne margelinjer for avstand d mm i hele arkets bredde/hoyde (0..W / 0..H)
+/drawmarginlines {
   /d exch def
   newpath
-  d mm d mm moveto
-  W d sub mm d mm lineto
-  W d sub mm H d sub mm lineto
-  d mm H d sub mm lineto
-  closepath
+  % Horisontale (venstre til hoyre)
+  0 mm d mm moveto       W mm d mm lineto
+  0 mm H d sub mm moveto W mm H d sub mm lineto
+  % Vertikale (bunn til topp)
+  d mm 0 mm moveto       d mm H mm lineto
+  W d sub mm 0 mm moveto W d sub mm H mm lineto
   stroke
+} def
+
+% Tegner 0,5 mm-hakk (0.5, 1.5, ..., 9.5 mm) langs en vertikal malelinje ved x mm
+/vticks {
+  /vx exch def
+  /tl 0.8 mm def
+  0 1 9 {
+    /t exch 0.5 add def
+    newpath
+    vx mm tl sub  t mm moveto       vx mm tl add  t mm lineto
+    vx mm tl sub  H t sub mm moveto vx mm tl add  H t sub mm lineto
+    stroke
+  } for
+} def
+
+% Tegner 0,5 mm-hakk (0.5, 1.5, ..., 9.5 mm) langs en horisontal malelinje ved y mm
+/hticks {
+  /hy exch def
+  /tl 0.8 mm def
+  0 1 9 {
+    /t exch 0.5 add def
+    newpath
+    t mm       hy mm tl sub moveto  t mm       hy mm tl add lineto
+    W t sub mm hy mm tl sub moveto  W t sub mm hy mm tl add lineto
+    stroke
+  } for
 } def
 
 % Plasserer en etikett sentrert rett paa (cx, cy) med hvit maskeboks bak
@@ -55,21 +83,35 @@
   grestore
 } def
 
-% Konsentriske rammer 1-10 mm inn fra hver kant (tykk strek = 5 og 10 mm)
+% 1) Heltrukne margelinjer 1-10 mm fra alle kanter (tykk strek = 5 og 10 mm)
 1 1 10 {
   /i exch def
   i 5 mod 0 eq { 0.35 mm setlinewidth } { 0.12 mm setlinewidth } ifelse
-  i drawbox
+  i drawmarginlines
 } for
 
-% Senterkryss for aa avslore forskyvning
-0.2 mm setlinewidth
-newpath
-W 2 div 10 sub mm H 2 div mm moveto W 2 div 10 add mm H 2 div mm lineto
-W 2 div mm H 2 div 10 sub mm moveto W 2 div mm H 2 div 10 add mm lineto
-stroke
+% 2) Heltrukne maalelinjer fra kant til kant (senter + 50 mm fra hver kant)
+[50 W 2 div W 50 sub] {
+  /lx exch def
+  lx W 2 div eq { 0.25 mm setlinewidth } { 0.15 mm setlinewidth } ifelse
+  newpath
+  lx mm 0 mm moveto lx mm H mm lineto
+  stroke
+  0.10 mm setlinewidth
+  lx vticks
+} forall
 
-% Trappetrinn-tall sentrert rett paa sin egen linje (1-10 mm)
+[50 H 2 div H 50 sub] {
+  /ly exch def
+  ly H 2 div eq { 0.25 mm setlinewidth } { 0.15 mm setlinewidth } ifelse
+  newpath
+  0 mm ly mm moveto W mm ly mm lineto
+  stroke
+  0.10 mm setlinewidth
+  ly hticks
+} forall
+
+% 3) Trappetrinn-tall sentrert rett paa sin egen margelinje (1-10 mm)
 /Helvetica findfont 4 scalefont setfont
 1 1 10 {
   /i exch def
@@ -87,20 +129,38 @@ stroke
   s W i sub mm  sy  0.12 mm 0.25 mm drawlabel
 } for
 
-/Helvetica findfont 10 scalefont setfont
-W 2 div 45 sub mm H 2 div 25 add mm moveto
-(A4 Printable Area Test - 210 x 297 mm) show
+% 4) Etiketter for kanter og 50 mm-referanselinjer (hvit maskeboks bak)
 /Helvetica findfont 8 scalefont setfont
-W 2 div 45 sub mm H 2 div 19 add mm moveto
-(Rammer: 1-10 mm fra hver kant (tykk = 5 og 10 mm)) show
-W 2 div 45 sub mm H 2 div 14 add mm moveto
-(Mal ogsaa med linjal fra arkkant for aa fange opp forskyvning.) show
+(TOPP)  W 2 div mm  H 20 sub mm  0.8 mm 0.6 mm drawlabel
+(BUNN)  W 2 div mm  20 mm        0.8 mm 0.6 mm drawlabel
+(V)     20 mm       H 2 div mm   0.8 mm 0.6 mm drawlabel
+(H)     W 20 sub mm H 2 div mm   0.8 mm 0.6 mm drawlabel
 
-/Helvetica findfont 9 scalefont setfont
-W 2 div 8 sub mm H 22 sub mm moveto (TOPP) show
-W 2 div 8 sub mm 18 mm moveto (BUNN) show
-18 mm H 2 div 10 sub mm moveto (V) show
-W 22 sub mm H 2 div 10 sub mm moveto (H) show
+/Helvetica findfont 6 scalefont setfont
+(50 mm) 50 mm        20 mm        0.6 mm 0.5 mm drawlabel
+(50 mm) W 50 sub mm  20 mm        0.6 mm 0.5 mm drawlabel
+(50 mm) 50 mm        H 20 sub mm  0.6 mm 0.5 mm drawlabel
+(50 mm) W 50 sub mm  H 20 sub mm  0.6 mm 0.5 mm drawlabel
+(50 mm) 20 mm        50 mm        0.6 mm 0.5 mm drawlabel
+(50 mm) 20 mm        H 50 sub mm  0.6 mm 0.5 mm drawlabel
+(50 mm) W 20 sub mm  50 mm        0.6 mm 0.5 mm drawlabel
+(50 mm) W 20 sub mm  H 50 sub mm  0.6 mm 0.5 mm drawlabel
+
+% 5) Infoboks i midten (hvit bakgrunn slik at senterlinjene ikke krysser teksten)
+gsave
+  1 setgray
+  W 2 div 48 sub mm  H 2 div 10 add mm  96 mm  24 mm  rectfill
+  0 setgray
+  0.15 mm setlinewidth
+  W 2 div 48 sub mm  H 2 div 10 add mm  96 mm  24 mm  rectstroke
+grestore
+
+/Helvetica findfont 9.5 scalefont setfont
+(A4 Printable Area Test - 210 x 297 mm)  W 2 div mm  H 2 div 29 add mm  0 mm 0 mm drawlabel
+/Helvetica findfont 7 scalefont setfont
+(Margelinjer: 1-10 mm fra alle kanter (tykk = 5 og 10 mm)) W 2 div mm H 2 div 23 add mm 0 mm 0 mm drawlabel
+(Heltrukne maalelinjer: senter + 50 mm fra kant (0,5 mm hakk)) W 2 div mm H 2 div 18.5 add mm 0 mm 0 mm drawlabel
+(Skaleringssjekk: 50 mm-linjene = 110 mm (V-H) x 197 mm (T-B)) W 2 div mm H 2 div 14 add mm 0 mm 0 mm drawlabel
 
 showpage
 %%EOF
